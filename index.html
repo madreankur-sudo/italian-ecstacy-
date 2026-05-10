@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Italian Ecstasy | Premium Italian Dining</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'italian-green': '#0B3D2E',
+                        'italian-red': '#CD212A',
+                        'italian-cream': '#FDFCF0',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass {
+            background: rgba(11, 61, 46, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(205, 33, 42, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B3D2E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CD212A;
+            border-radius: 10px;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-italian-cream text-italian-green font-sans leading-relaxed">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-[100] transition-all duration-500 py-6" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl md:text-3xl font-serif font-bold tracking-tighter uppercase text-white">
+                    Italian <span class="text-italian-red">Ecstasy</span>
+                </span>
+            </div>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-12">
+                <a href="#home" class="text-white text-xs font-bold tracking-[0.3em] uppercase hover:text-italian-red transition-colors">Home</a>
+                <a href="#about" class="text-white text-xs font-bold tracking-[0.3em] uppercase hover:text-italian-red transition-colors">About</a>
+                <a href="#menu" class="text-white text-xs font-bold tracking-[0.3em] uppercase hover:text-italian-red transition-colors">Menu</a>
+                <a href="#contact" class="text-white text-xs font-bold tracking-[0.3em] uppercase hover:text-italian-red transition-colors">Contact</a>
+                <a href="#contact" class="bg-italian-red hover:bg-[#A51A21] text-white px-8 py-3 rounded-sm text-xs font-bold tracking-widest uppercase transition-all shadow-lg">Reservation</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white" id="menu-toggle">
+                <i data-lucide="menu" size="32"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-italian-green z-[110] flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-all duration-500">
+        <button class="absolute top-8 right-8 text-white" id="menu-close">
+            <i data-lucide="x" size="40"></i>
+        </button>
+        <a href="#home" class="mobile-link text-4xl font-serif text-white hover:text-italian-red">Home</a>
+        <a href="#about" class="mobile-link text-4xl font-serif text-white hover:text-italian-red">About</a>
+        <a href="#menu" class="mobile-link text-4xl font-serif text-white hover:text-italian-red">Menu</a>
+        <a href="#contact" class="mobile-link text-4xl font-serif text-white hover:text-italian-red">Contact</a>
+        <a href="#contact" class="mobile-link bg-italian-red text-white py-4 px-12 rounded-sm font-bold tracking-widest uppercase">Reservations</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden bg-black">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=2070" 
+                 alt="Italian Dining" 
+                 class="w-full h-full object-cover brightness-[0.4]">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-6xl">
+            <div class="animate-slide-up flex flex-col items-center space-y-10">
+                <div class="flex items-center space-x-6">
+                    <div class="h-[1px] w-12 bg-italian-red"></div>
+                    <span class="text-white text-[10px] font-black tracking-[0.8em] uppercase">Since MMVIII</span>
+                    <div class="h-[1px] w-12 bg-italian-red"></div>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl lg:text-[11rem] font-serif text-white leading-[0.85] tracking-tighter">
+                    Authentic <br>
+                    <span class="italic font-light text-italian-red text-glow">Italiana</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-white/80 max-w-2xl font-medium leading-relaxed">
+                    Bringing the vibrant colors and rich aromas of Naples <br class="hidden md:block"> to the heart of Nashik.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-8 justify-center items-center pt-6">
+                    <a href="#menu" class="bg-italian-green hover:bg-[#062920] text-white px-12 py-4 rounded-sm font-extrabold tracking-[0.2em] uppercase transition-all shadow-2xl text-xs border border-white/10">
+                        Explore Menu
+                    </a>
+                    <a href="#contact" class="bg-white hover:bg-zinc-100 text-italian-green px-12 py-4 rounded-sm font-extrabold tracking-[0.2em] uppercase transition-all shadow-2xl text-xs">
+                        Reservations
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/40">
+            <div class="w-px h-16 bg-white/20 mx-auto animate-bounce"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="h-[1px] w-10 bg-italian-red"></div>
+                    <span class="text-italian-red text-xs font-black tracking-widest uppercase">Our Story</span>
+                </div>
+                <h2 class="text-5xl md:text-7xl font-serif mb-10 leading-none">Crafting Culinary <br><span class="italic font-light">Ecstasy</span></h2>
+                <p class="text-lg text-zinc-600 mb-8 leading-relaxed">
+                    At Italian Ecstasy, we believe that dining is an art form. Our journey began in the sun-drenched hills of Tuscany, where we learned the secrets of traditional Italian hospitality. Today, we bring that same passion to Nashik.
+                </p>
+                <div class="grid grid-cols-2 gap-8 py-8 border-y border-zinc-200">
+                    <div>
+                        <h4 class="text-3xl font-serif text-italian-red mb-2">100%</h4>
+                        <p class="text-xs font-bold uppercase tracking-widest text-zinc-400">Authentic Ingredients</p>
+                    </div>
+                    <div>
+                        <h4 class="text-3xl font-serif text-italian-red mb-2">15+</h4>
+                        <p class="text-xs font-bold uppercase tracking-widest text-zinc-400">Awarded Vintages</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative reveal delay-200">
+                <div class="aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1595295333158-4742f28fbd85?auto=format&fit=crop&q=80&w=1974" alt="Chef preparing pasta" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-10 -left-10 bg-italian-green text-white p-10 rounded-2xl shadow-2xl hidden lg:block">
+                    <p class="text-3xl font-serif mb-2 italic">“Tradition meets Passion”</p>
+                    <p class="text-xs font-black uppercase tracking-widest text-white/50">Chef de Cuisine</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="bg-italian-green py-32 px-6 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 space-y-10 md:space-y-0">
+                <div class="reveal">
+                    <span class="text-italian-red text-xs font-black tracking-widest uppercase block mb-4">Elite Choice</span>
+                    <h2 class="text-5xl md:text-7xl font-serif leading-none text-italian-cream">House <span class="italic font-light">Specialties</span></h2>
+                </div>
+                <p class="text-white/60 max-w-sm reveal delay-100">
+                    A curated selection of our most exquisite dishes, prepared with heritage techniques and modern flair.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="reveal group">
+                    <div class="overflow-hidden rounded-2xl aspect-square mb-8">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b17af4a4f9?auto=format&fit=crop&q=80&w=1974" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Truffle Pasta">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-serif">Black Truffle Tagliatelle</h3>
+                        <span class="text-italian-red font-bold">?1,250</span>
+                    </div>
+                    <p class="text-sm text-white/50 leading-relaxed capitalize">Fresh handmade pasta, seasonal black truffles, aged parmesan foam.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal delay-200 group">
+                    <div class="overflow-hidden rounded-2xl aspect-square mb-8">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=1974" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Napoli Pizza">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-serif">Signature Napoli Pizza</h3>
+                        <span class="text-italian-red font-bold">?850</span>
+                    </div>
+                    <p class="text-sm text-white/50 leading-relaxed capitalize">San Marzano tomatoes, buffalo mozzarella, fresh basil, extra virgin olive oil.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="reveal delay-400 group">
+                    <div class="overflow-hidden rounded-2xl aspect-square mb-8">
+                        <img src="https://images.unsplash.com/photo-1595122245592-34f77717436b?auto=format&fit=crop&q=80&w=1935" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Seafood Risotto">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-serif">Mediterranean Seafood</h3>
+                        <span class="text-italian-red font-bold">?1,450</span>
+                    </div>
+                    <p class="text-sm text-white/50 leading-relaxed capitalize">Carnaroli rice, saffron, lobster medallions, scallops, sea asparagus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <span class="text-italian-red text-xs font-black tracking-widest uppercase block mb-4">The Ecstasy Standard</span>
+                <h2 class="text-5xl font-serif mb-6 leading-none">Why Choose <br><span class="italic font-light">Italian Ecstasy?</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-12 text-center">
+                <div class="reveal">
+                    <div class="w-20 h-20 bg-italian-green text-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl">
+                        <i data-lucide="award" size="32"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-4">Premium Quality</h4>
+                    <p class="text-sm text-zinc-500">Only the finest DOP certified ingredients imported directly from Italy.</p>
+                </div>
+                <div class="reveal delay-100">
+                    <div class="w-20 h-20 bg-italian-green text-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl">
+                        <i data-lucide="users" size="32"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-4">Expert Chefs</h4>
+                    <p class="text-sm text-zinc-500">Culinary masters trained in traditional Italian techniques.</p>
+                </div>
+                <div class="reveal delay-200">
+                    <div class="w-20 h-20 bg-italian-green text-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl">
+                        <i data-lucide="wine" size="32"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-4">Fine Wine</h4>
+                    <p class="text-sm text-zinc-500">A curated collection of vintage wines to complement every meal.</p>
+                </div>
+                <div class="reveal delay-300">
+                    <div class="w-20 h-20 bg-italian-green text-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl">
+                        <i data-lucide="heart" size="32"></i>
+                    </div>
+                    <h4 class="text-xl font-serif mb-4">Atmosphere</h4>
+                    <p class="text-sm text-zinc-500">Elegant setting designed for unforgettable fine dining experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-32 px-6 bg-zinc-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <h2 class="text-5xl md:text-7xl font-serif leading-none mb-10">Words from our <br><span class="italic font-light">Patrons</span></h2>
+                <div class="relative">
+                    <div id="testimonial-slider" class="space-y-12">
+                        <div class="testimonial-item active transition-opacity duration-500">
+                            <p class="text-2xl font-serif italic mb-8">"Hands down the best Italian experience in Nashik. The Truffle Tagliatelle is a masterpiece. Truly authentic."</p>
+                            <div class="flex items-center space-x-4">
+                                <span class="h-[1px] w-8 bg-italian-red"></span>
+                                <p class="font-bold tracking-widest uppercase text-xs">Arjun Sharma, Food Critic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 reveal delay-200">
+                <div class="space-y-4">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1000" class="rounded-xl shadow-lg aspect-square object-cover" alt="Gallery">
+                    <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=1000" class="rounded-xl shadow-lg aspect-[3/4] object-cover" alt="Gallery">
+                </div>
+                <div class="space-y-4 translate-y-10">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1000" class="rounded-xl shadow-lg aspect-[3/4] object-cover" alt="Gallery">
+                    <img src="https://images.unsplash.com/photo-1534080564607-19849f259341?auto=format&fit=crop&q=80&w=1000" class="rounded-xl shadow-lg aspect-square object-cover" alt="Gallery">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto glass rounded-[3rem] p-12 md:p-24 text-white reveal">
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-5xl font-serif mb-10 text-italian-cream">Visit Our <br><span class="italic font-light">Sanctuary</span></h2>
+                    
+                    <div class="space-y-10">
+                        <div class="flex items-start space-x-6">
+                            <div class="w-12 h-12 bg-italian-red rounded-full flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" size="24"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-black uppercase tracking-[0.2em] text-white/50 mb-2">Location</h5>
+                                <p class="text-lg">Shop 1, Rushiraj Enclave, D'souza Colony,<br>College Road, Nashik</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-6">
+                            <div class="w-12 h-12 bg-italian-red rounded-full flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" size="24"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-black uppercase tracking-[0.2em] text-white/50 mb-2">Inquiries</h5>
+                                <p class="text-lg">+91 98765 43210</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-6">
+                            <div class="w-12 h-12 bg-italian-red rounded-full flex items-center justify-center shrink-0">
+                                <i data-lucide="instagram" size="24"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-black uppercase tracking-[0.2em] text-white/50 mb-2">Social</h5>
+                                <p class="text-lg hover:text-italian-red transition-colors"><a href="#">@italianecstasy_nashik</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-italian-cream/10 p-10 rounded-2xl border border-white/10">
+                    <h3 class="text-2xl font-serif mb-8 text-white">Table Reservation</h3>
+                    <form id="reservation-form" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-6">
+                            <input type="text" placeholder="Full Name" class="w-full bg-white/5 border border-white/20 rounded-lg p-4 focus:outline-none focus:border-italian-red transition-colors text-white">
+                            <input type="email" placeholder="Email Address" class="w-full bg-white/5 border border-white/20 rounded-lg p-4 focus:outline-none focus:border-italian-red transition-colors text-white">
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <input type="date" class="w-full bg-white/5 border border-white/20 rounded-lg p-4 focus:outline-none focus:border-italian-red transition-colors text-white">
+                            <select class="w-full bg-white/5 border border-white/20 rounded-lg p-4 focus:outline-none focus:border-italian-red transition-colors text-white appearance-none">
+                                <option class="text-italian-green">2 Guests</option>
+                                <option class="text-italian-green">4 Guests</option>
+                                <option class="text-italian-green">6+ Guests</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-italian-red hover:bg-[#A51A21] text-white py-5 rounded-lg font-bold tracking-widest uppercase transition-all shadow-xl">Confirm Reservation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-italian-green text-white py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-10 md:space-y-0">
+            <div class="text-center md:text-left">
+                <span class="text-2xl font-serif font-bold tracking-tighter uppercase mb-4 block">
+                    Italian <span class="text-italian-red">Ecstasy</span>
+                </span>
+                <p class="text-white/40 text-xs tracking-widest uppercase">Premium Dining Experience © 2026</p>
+            </div>
+            <div class="flex space-x-12">
+                <a href="#" class="text-white/60 hover:text-white transition-colors text-xs font-bold uppercase tracking-widest">Privacy</a>
+                <a href="#" class="text-white/60 hover:text-white transition-colors text-xs font-bold uppercase tracking-widest">Terms</a>
+                <a href="#" class="text-white/60 hover:text-white transition-colors text-xs font-bold uppercase tracking-widest">Careers</a>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-italian-red transition-colors">
+                    <i data-lucide="facebook" size="18"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-italian-red transition-colors">
+                    <i data-lucide="twitter" size="18"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-italian-red transition-colors">
+                    <i data-lucide="instagram" size="18"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('glass', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('glass', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = (show) => {
+            if (show) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        };
+
+        menuToggle.addEventListener('click', () => toggleMenu(true));
+        menuClose.addEventListener('click', () => toggleMenu(false));
+        mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+        // Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const revealTop = reveal.getBoundingClientRect().top;
+                const revealPoint = 150;
+                if (revealTop < windowHeight - revealPoint) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Trigger once on load
+
+        // Reservation Form
+        document.getElementById('reservation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Grazie! Your reservation request has been received. We will contact you shortly to confirm.');
+        });
+    </script>
+</body>
+</html>
